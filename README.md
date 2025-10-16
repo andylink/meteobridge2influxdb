@@ -6,7 +6,7 @@ Collects weather data from a Meteobridge personal weather station and stores it 
 
 - 🌤️ Fetches real-time weather data from Meteobridge
 - 📊 Stores data in InfluxDB time-series database
-- ⏱️ Configurable collection interval
+- ⏱️ Configurable collection intervals per sensor type
 - 🔧 Environment-based configuration
 - 📝 Comprehensive logging
 - 🛡️ Graceful shutdown handling
@@ -36,8 +36,13 @@ Collects weather data from a Meteobridge personal weather station and stores it 
 Edit the `.env` file with your settings:
 
 - **Meteobridge**: IP address, credentials, timezone
-- **InfluxDB**: URL, token, organization, bucket
-- **Collection**: Interval in seconds (default: 10)
+- **InfluxDB**: URL, token, organization, bucket  
+- **Collection Intervals**: Configure different frequencies for sensor types:
+  - `TEMP_HUMIDITY_INTERVAL`: Temperature and humidity readings (default: 60s)
+  - `WIND_INTERVAL`: Wind measurements (default: 10s) 
+  - `RAIN_INTERVAL`: Rain measurements (default: 60s)
+  - `PRESSURE_INTERVAL`: Pressure measurements (default: 60s)
+  - `COLLECTION_INTERVAL`: Legacy setting for backward compatibility (default: 10s)
 
 ## Usage
 
@@ -47,9 +52,17 @@ python main.py
 ```
 
 The collector will:
-1. Run an initial data collection immediately
-2. Schedule periodic collections based on `COLLECTION_INTERVAL`
+1. Run an initial data collection immediately for all sensors
+2. Schedule separate periodic collections for each sensor type based on their configured intervals
 3. Continue running until stopped with Ctrl+C
+
+### Collection Frequencies
+
+By default, the system collects:
+- **Temperature & Humidity**: Every 60 seconds
+- **Wind Data**: Every 10 seconds (for better wind tracking)
+- **Rain Data**: Every 60 seconds  
+- **Pressure Data**: Every 60 seconds
 
 ## Running as a Service
 

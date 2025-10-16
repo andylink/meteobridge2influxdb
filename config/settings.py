@@ -23,7 +23,14 @@ class Settings:
     INFLUXDB_BUCKET: str = os.getenv('INFLUXDB_BUCKET')
     
     # Application Configuration
-    COLLECTION_INTERVAL: int = int(os.getenv('COLLECTION_INTERVAL', '10'))
+    COLLECTION_INTERVAL: int = int(os.getenv('COLLECTION_INTERVAL', '10'))  # Kept for backward compatibility
+    
+    # Specific collection intervals for different sensor types
+    TEMP_HUMIDITY_INTERVAL: int = int(os.getenv('TEMP_HUMIDITY_INTERVAL', '60'))
+    WIND_INTERVAL: int = int(os.getenv('WIND_INTERVAL', '10'))
+    RAIN_INTERVAL: int = int(os.getenv('RAIN_INTERVAL', '60'))
+    PRESSURE_INTERVAL: int = int(os.getenv('PRESSURE_INTERVAL', '60'))
+    
     LOG_LEVEL: str = os.getenv('LOG_LEVEL', 'INFO')
     
     def __repr__(self) -> str:

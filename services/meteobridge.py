@@ -25,7 +25,7 @@ class MeteobridgeClient:
         
     def _build_template(self) -> str:
         """Build Meteobridge template string"""
-        header = "[DD].[MM].[YY] [HH]:[mm][APM]"
+        header = "[DD].[MM].[YY] [HH]:[mm]:[ss][APM]"
         sensor_parts = [
             f"[{s.sensor_id}-{s.selector}]" if s.selector else f"[{s.sensor_id}]"
             for s in self.sensors
@@ -62,7 +62,7 @@ class MeteobridgeClient:
             
             # Parse timestamp
             timestamp_str = lines[0].strip()
-            dt_local = datetime.strptime(timestamp_str, "%d.%m.%y %I:%M%p")
+            dt_local = datetime.strptime(timestamp_str, "%d.%m.%y %I:%M:%S%p")
             dt_aware = dt_local.replace(tzinfo=self.timezone)
             dt_utc = dt_aware.astimezone(ZoneInfo("UTC"))
             
